@@ -13,7 +13,7 @@ test('builder, illegal practice, profile changes, save/load and competition prot
  await page.getByRole('button',{name:'PRACTICE / WHAT IF'}).click();await expect(page.locator('.practice-notice')).toBeVisible();await expect(page.locator('.performance-card').nth(2)).toContainText('*');
  await page.locator('[data-tab="BUILD PROGRAM"]').click();await page.getByRole('button',{name:'Reset layout'}).click();
  await page.getByRole('textbox',{name:'Name',exact:true}).fill('Test Skater');await page.getByRole('textbox',{name:'Name',exact:true}).blur();
- await page.getByRole('button',{name:'SAVE PROGRAM'}).click();await expect(page.locator('#program-code')).toHaveValue(/^ICE1\./);await page.getByRole('button',{name:'DONE',exact:true}).click();
+ await page.getByRole('button',{name:'SAVE PROGRAM'}).click();await expect(page.locator('#program-code')).toHaveValue(/^ICE2\./);await page.getByRole('button',{name:'DONE',exact:true}).click();
  await page.getByRole('textbox',{name:'Name',exact:true}).fill('Changed');await page.getByRole('textbox',{name:'Name',exact:true}).blur();
  await page.locator('[data-tab="CREATE SKATER"]').click();await page.getByRole('button',{name:'LOAD SAVED PROGRAM'}).click();await expect(page.getByRole('textbox',{name:'Name',exact:true})).toHaveValue('Test Skater');
  await page.locator('[data-tab="COMPETITION"]').click();await page.locator('[data-setting=size]').selectOption('6');await page.getByRole('button',{name:'SIMULATE COMPETITION'}).click();
@@ -37,6 +37,6 @@ for(const width of [1440,834,390])test(`responsive layout at ${width}px`,async({
 });
 
 test('save code exports and imports a distinct profile',async({page})=>{
- await page.goto('/');await page.locator('[data-action=save]').click();const code=await page.locator('#program-code').inputValue();expect(code).toMatch(/^ICE1\./);await page.getByRole('button',{name:'DONE',exact:true}).click();
+ await page.goto('/');await page.locator('[data-action=save]').click();const code=await page.locator('#program-code').inputValue();expect(code).toMatch(/^ICE2\./);await page.getByRole('button',{name:'DONE',exact:true}).click();
  await page.locator('[data-skater=name]').fill('Different');await page.locator('[data-skater=name]').blur();await page.locator('[data-action=import-code]').click();await page.locator('#program-code').fill('bad code');await page.getByRole('button',{name:'IMPORT PROGRAM',exact:true}).click();await expect(page.locator('.code-error')).toContainText('valid');await page.locator('#program-code').fill(code);await page.getByRole('button',{name:'IMPORT PROGRAM',exact:true}).click();await expect(page.locator('[data-skater=name]')).toHaveValue('Alex Morgan');
 });
