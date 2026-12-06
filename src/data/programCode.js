@@ -20,7 +20,7 @@ export function validateSave(data){
    return {kind:e.code.startsWith('Ch')?'choreo':e.code==='StSq'?'step':'spin',code:e.code,level:number(e.level,0,4)};
   });
  }
- return {version:1,skater,programs};
+ return {version:1,skater,programs,...(data.programOnly===true?{programOnly:true}:{})};
 }
 // ICE2 uses stable positional fields and LZ compression; ICE1 remains readable.
 // Keep these dictionaries/order stable when adding future element types.
@@ -31,9 +31,10 @@ function unpackProgram(program){if(!Array.isArray(program)||program.length>20)th
  if(e[0]===0){if(!Array.isArray(e[1])||!Number.isInteger(e[2])||e[2]<0||e[2]>3)throw Error();return {kind:'jump',jumps:e[1].map(i=>Number.isInteger(i)?jumpCodes[i]:undefined),secondHalf:!!(e[2]&1),sequence:!!(e[2]&2)};}
  if(e[0]!==1||!Number.isInteger(e[1]))throw Error();return {code:other[e[1]],level:e[2]};
 });}
-export function exportCode(skater,programs){
+export function exportCode(skater,programs,{programOnly=false}={}){
  const {skater:s,programs:p}=validateSave({version:1,skater,programs});
  const compact=[s.name,s.age,s.country,s.level==='Junior Women'?0:1,statNames.map(k=>s.stats[k]),jumps.map(k=>s.skills[k]),packProgram(p.SP),packProgram(p.FS)];
+ if(programOnly)compact.push(true);
  return 'ICE2.'+LZString.compressToEncodedURIComponent(JSON.stringify(compact));
 }
 export function importCode(text){
@@ -42,8 +43,8 @@ export function importCode(text){
   if(code.startsWith('ICE2.')){
    if(code.length>4000||!/^[A-Za-z0-9+$-]+$/.test(code.slice(5)))throw Error();
    const raw=LZString.decompressFromEncodedURIComponent(code.slice(5));if(!raw||raw.length>20000)throw Error();
-   const c=JSON.parse(raw);if(!Array.isArray(c)||c.length!==8||![0,1].includes(c[3])||c[4]?.length!==statNames.length||c[5]?.length!==jumps.length)throw Error();
-   return validateSave({version:1,skater:{name:c[0],age:c[1],country:c[2],level:c[3]===0?'Junior Women':'Senior Women',stats:Object.fromEntries(statNames.map((k,i)=>[k,c[4][i]])),skills:Object.fromEntries(jumps.map((k,i)=>[k,c[5][i]]))},programs:{SP:unpackProgram(c[6]),FS:unpackProgram(c[7])}});
+   const c=JSON.parse(raw);if(!Array.isArray(c)||![8,9].includes(c.length)||![0,1].includes(c[3])||c[4]?.length!==statNames.length||c[5]?.length!==jumps.length)throw Error();
+   return validateSave({version:1,skater:{name:c[0],age:c[1],country:c[2],level:c[3]===0?'Junior Women':'Senior Women',stats:Object.fromEntries(statNames.map((k,i)=>[k,c[4][i]])),skills:Object.fromEntries(jumps.map((k,i)=>[k,c[5][i]]))},programs:{SP:unpackProgram(c[6]),FS:unpackProgram(c[7])},programOnly:c[8]===true});
   }
   const encoded=code.slice(prefix.length).replaceAll('-','+').replaceAll('_','/');const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));return validateSave(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
  }catch{throw Error('This code is incomplete or invalid. Copy the entire ICE code and try again.');}
