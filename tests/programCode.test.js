@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {exportCode,importCode} from '../src/data/programCode.js';import {createSkater} from '../src/data/skaters.js';import {template} from '../src/data/elements.js';
+test('program codes roundtrip Unicode names, skills and both programs',()=>{const s=createSkater();s.name='Éva ⛸';const p={SP:template(),FS:template('FS')};const code=exportCode(s,p);assert.ok(code.startsWith('ICE1.'));assert.deepEqual(importCode('  '+code+'\n'),{version:1,skater:s,programs:p});s.skills['3A']=90;assert.notEqual(exportCode(s,p),code);});
+test('rejects corrupted, oversized and structurally invalid program codes',()=>{for(const code of ['hello','ICE1.%%%%','ICE1.'+'A'.repeat(30001),'ICE1.'+btoa('{"version":2}')])assert.throws(()=>importCode(code));const s=createSkater();s.stats.Rotation=null;assert.throws(()=>exportCode(s,{SP:[],FS:[]}));});
