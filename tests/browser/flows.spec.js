@@ -1,0 +1,37 @@
+import {test,expect} from '@playwright/test';
+test('builder, illegal practice, profile changes, save/load and competition protocols',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
+ await expect(page.locator('.legal-status')).toContainText('LEGAL PROGRAM');
+ await page.locator('[data-action=skate]').click();
+ await expect(page.locator('.performance-card')).toHaveCount(7);
+ await expect(page.locator('.score-summary')).not.toContainText('NaN');
+ await page.getByRole('button',{name:'VIEW PROTOCOL'}).click();await expect(page.locator('.protocol tbody tr')).toHaveCount(7);
+ await page.getByRole('button',{name:'BUILD PROGRAM',exact:false}).first().click();
+ await page.getByRole('combobox',{name:'Element 3 jump 1',exact:true}).selectOption('3F');
+ await expect(page.locator('.legal-status')).toContainText('ILLEGAL PROGRAM');
+ await expect(page.locator('[data-action=skate]')).toBeDisabled();
+ await page.getByRole('button',{name:'PRACTICE / WHAT IF'}).click();await expect(page.locator('.practice-notice')).toBeVisible();await expect(page.locator('.performance-card').nth(2)).toContainText('*');
+ await page.locator('[data-tab="BUILD PROGRAM"]').click();await page.getByRole('button',{name:'Reset layout'}).click();
+ await page.getByRole('textbox',{name:'Name',exact:true}).fill('Test Skater');await page.getByRole('textbox',{name:'Name',exact:true}).blur();
+ await page.getByRole('button',{name:'SAVE PROGRAM'}).click();
+ await page.getByRole('textbox',{name:'Name',exact:true}).fill('Changed');await page.getByRole('textbox',{name:'Name',exact:true}).blur();
+ await page.locator('[data-tab="CREATE SKATER"]').click();await page.getByRole('button',{name:'LOAD SAVED PROGRAM'}).click();await expect(page.getByRole('textbox',{name:'Name',exact:true})).toHaveValue('Test Skater');
+ await page.locator('[data-tab="COMPETITION"]').click();await page.locator('[data-setting=size]').selectOption('6');await page.getByRole('button',{name:'SIMULATE COMPETITION'}).click();
+ await expect(page.locator('.standings tbody tr')).toHaveCount(6);await expect(page.locator('.player-row')).toContainText('Test Skater');
+ await page.locator('.standings tbody [data-npc-seg="FS"]').first().click();await expect(page.locator('#npc-protocol .protocol tbody tr')).toHaveCount(11);
+ await page.getByRole('button',{name:'SHORT PROGRAM RESULTS',exact:true}).click();await expect(page.locator('.standings tbody tr')).toHaveCount(6);
+ expect(errors).toEqual([]);
+});
+test('seeded results reproduce and live mode reveals elements',async({page})=>{
+ await page.goto('/');await page.getByText('Seed ⌁',{exact:true}).click();await page.getByRole('textbox',{name:'Random seed'}).fill('browser-seed');await page.getByRole('textbox',{name:'Random seed'}).blur();
+ await page.locator('[data-action=skate]').click();const first=await page.locator('.performance-grid').innerText();
+ await page.locator('[data-action=skate]').click();expect(await page.locator('.performance-grid').innerText()).toBe(first);
+ await page.locator('[data-setting=speed]').selectOption('LIVE SIMULATION');await page.locator('[data-action=skate]').click();
+ await expect(page.locator('.live-banner')).toBeVisible();await expect(page.locator('.performance-card')).toHaveCount(0);
+ await expect(page.locator('.performance-card')).toHaveCount(1,{timeout:3000});await page.getByRole('button',{name:'Skip to results'}).click();await expect(page.locator('.performance-card')).toHaveCount(7);await expect(page.locator('.live-banner')).toHaveCount(0);
+});
+for(const width of [1440,834,390])test(`responsive layout at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:1000});await page.goto('/');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();await page.screenshot({path:`/workspace/scratch/ice-${width}.png`,fullPage:true});
+ await page.locator('[data-tab="SIMULATE"]').click();await page.locator('[data-action=skate]').click();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await page.locator('[data-tab="COMPETITION"]').click();await page.getByRole('button',{name:'SIMULATE COMPETITION'}).click();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});

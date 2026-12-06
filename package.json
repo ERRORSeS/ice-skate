@@ -1,0 +1,17 @@
+{
+  "name": "ice-program-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "test": "node --test tests/*.test.js",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2",
+    "@playwright/test": "^1.56.1"
+  }
+}
