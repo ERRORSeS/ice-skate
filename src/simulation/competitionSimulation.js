@@ -1,3 +1,4 @@
+import {competitionTiers,programSkater} from '../data/competitionTiers.js';
 import {seeded,freshSeed} from './random.js';
 import {simulate} from './simulate.js';
 import {npcSkater} from '../data/skaters.js';
@@ -11,10 +12,21 @@ export function npcPrograms(s) {
  if(s.skills['4T']>50&&s.profile==='Technical risk taker')fs[0]=element('4T');
  return {SP:sp,FS:fs};
 }
-export function simulateCompetition(player,programs,{tier='International',size=12,seed=freshSeed(),realism='Realistic',qualify=true}={}) {
- for(const seg of ['SP','FS'])if(!validate(programs[seg],player.level,seg).legal)throw new Error(`Player ${seg} is illegal`);
- const random=seeded(seed),pressure={Club:.2,Regional:.35,National:.7,International:.8,'Grand Prix':.95,Championship:1}[tier];
- const field=[{skater:structuredClone(player),programs,isPlayer:true},...Array.from({length:size-1},(_,i)=>{const s=npcSkater(random,tier,i,player.level);return {skater:s,programs:npcPrograms(s),isPlayer:false};})];
+export function simulateCompetition(player,programs,{tier='International',size=12,seed=freshSeed(),realism='Realistic',qualify=true,entries=[],includeCurrent=true,programOnly=false,currentName='My program'}={}) {
+ const config=competitionTiers[tier];if(!config||![6,12,18,24].includes(size))throw Error('Invalid competition settings');
+ const custom=[...(includeCurrent?[{skater:player,programs,programOnly,name:programOnly?currentName:player.name}]:[]),...entries];
+ if(!custom.length)throw Error('Add at least one program entry');
+ if(custom.length>size)throw Error(`Choose a larger field or remove entries (${custom.length} entries, ${size} places)`);
+ const field=custom.map((entry,i)=>{
+  const level=entry.skater?.level??player.level;if(level!==player.level)throw Error('All entries must use the same Junior/Senior category');
+  const name=String(entry.name||entry.skater?.name||`Program ${i+1}`).slice(0,60);
+  const skater=programOnly||entry.programOnly?programSkater(tier,level,name):{...structuredClone(entry.skater),name};
+  for(const seg of ['SP','FS'])if(!Array.isArray(entry.programs?.[seg])||!validate(entry.programs[seg],level,seg).legal)throw Error(`${name}: ${seg} is illegal`);
+  return {skater,programs:structuredClone(entry.programs),isPlayer:true};
+ });
+ const random=seeded(seed),pressure=config.pressure;
+ const npcCount=size-field.length;
+ for(let i=0;i<npcCount;i++){const s=npcSkater(random,tier,i,player.level);field.push({skater:s,programs:npcPrograms(s),isPlayer:false});}
  field.forEach((entry,i)=>{entry.id=i;entry.sp=simulate(entry.skater,entry.programs.SP,'SP',{seed:`${seed}:SP:${i}`,realism,pressure});});
  const spResults=[...field].sort((a,b)=>b.sp.total-a.sp.total||b.sp.tes-a.sp.tes);spResults.forEach((e,i)=>e.spPlace=i+1);
  const finalists=qualify?spResults.slice(0,24):spResults;
