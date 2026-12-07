@@ -18,5 +18,5 @@ export function npcSkater(random,tier,index,level) {
  if(style===5){s.stats.Stamina=38;s.stats['Mental Strength']=91;}
  const first=['Mia','Sofia','Hana','Eva','Nina','Lina','Yuna','Clara','Isla','Anna','Sara','Lena'];
  const last=['Chen','Martin','Sato','Rossi','Kim','Novak','Wilson','Garcia','Park','Lee','Tanaka','Dubois'];
- s.name=`${first[index%12]} ${last[Math.floor(index/2)%12]}`;s.country=['CAN','JPN','USA','KOR','ITA','FRA','FIN','GER'][index%8];s.age=level.startsWith('Junior')?15:19;s.level=level;s.profile=profiles[style];return s;
+ s.name=`${first[index%12]} ${last[Math.floor(index/2)%12]}`;s.country=['CAN','JPN','USA','KOR','ITA','FRA','FIN','GER'][index%8];s.age=level.includes('Novice')?12:level.startsWith('Junior')?15:19;s.level=level;s.profile=profiles[style];return s;
 }

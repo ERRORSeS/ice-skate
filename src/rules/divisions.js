@@ -1,0 +1,13 @@
+// Women's singles, 2026/27. Comm. 2770 revised 11 May 2026; 2786 revised 2 June.
+export const divisionNames=['Basic Novice Women','Intermediate Novice Women','Advanced Novice Women','Junior Women','Senior Women','Custom Women'];
+export const noviceSource='https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Governance/Transparency/ISU-Communications/2770-SP-Novice-Guidelines-2026-27-upd-May11-1778513322-3881.pdf';
+const novice={novice:true,bonusLast:0,bonusFactor:1,maxSpins:2,maxJumps:5,maxCombos:2,maxSequences:1,requiredAxel:true,maxRotations:2,maxLevel:2,maxThree:0,maxFamily:Infinity,maxRepeatedSingle:1,maxRepeatedDouble:1,maxRepeatedHigh:0,maxRepeatedQuad:0,repeatSoloFactor:.8,fallInside:0,fallOutside:.5,timeDeduction:.5,ageMin:0,ageMaxExclusive:16,segments:['FS'],duration:150,tolerance:10,requiredChSp:false,requiredFlying:false,requiredPosition:true,requiredCombo:true,varietyBonus:2,technicalBonus:0,technicalBonusLimit:0};
+export const divisionRules={
+ 'Basic Novice Women':{...novice,division:'Basic Novice',maxSteps:1,maxChoreo:0,pcsFactor:1.67,basic:true,ageMaxExclusive:14,positionCap:0},
+ 'Intermediate Novice Women':{...novice,division:'Intermediate Novice',maxSteps:1,maxChoreo:0,pcsFactor:1.7,positionCap:2},
+ 'Advanced Novice Women':{...novice,division:'Advanced Novice',ageMin:10,advanced:true,segments:['SP','FS'],maxRotations:3,maxLevel:3,maxThree:1,maxFamily:2,maxRepeatedHigh:2,maxRepeatedSingle:Infinity,maxRepeatedDouble:Infinity,technicalBonus:1,technicalBonusLimit:3,maxSteps:0,maxChoreo:1,pcsFactor:2.13,duration:180,requiredFlying:true,requiredPosition:false,positionCap:3},
+};
+export const customDefaults={maxJumps:6,maxSpins:3,maxSteps:1,maxChoreo:1,maxCombos:2,maxSequences:1,maxThree:1,maxRotations:4,maxLevel:4,pcsFactor:2.67,duration:240,bonusLast:3,bonusFactor:1.1,repeatSoloFactor:.8,fallInside:1,fallOutside:1,timeDeduction:1,requiredAxel:true,requiredChSp:true,requiredFlying:true,requiredCombo:true,requiredPosition:false,qualificationCutoff:24};
+export function cleanOverrides(input={}){
+ const out={};for(const [k,v] of Object.entries(input)){if(!Object.hasOwn(customDefaults,k))continue;if(typeof customDefaults[k]==='boolean'){if(typeof v==='boolean')out[k]=v;continue;}const bounds=k==='duration'?[30,600]:k==='pcsFactor'?[0,10]:k==='bonusFactor'||k==='repeatSoloFactor'?[0,2]:k==='qualificationCutoff'?[1,60]:k==='maxLevel'?[0,4]:k==='maxRotations'?[1,4]:[0,20];if(typeof v!=='number'||!Number.isFinite(v)||v<bounds[0]||v>bounds[1])throw Error(`Invalid custom regulation: ${k}`);if(!['pcsFactor','bonusFactor','repeatSoloFactor','fallInside','fallOutside','timeDeduction'].includes(k)&&!Number.isInteger(v))throw Error(`Custom ${k} must be an integer`);out[k]=v;}return out;
+}

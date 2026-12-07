@@ -36,7 +36,7 @@ test('repeated solo triple receives REP 80%; bonuses only last jump boxes',()=>{
 });
 test('SOV exact technical call treatment, choreographic GOE, PCS factors and deductions',()=>{
  assert.equal(value('3Lz'),5.9);assert.equal(calledValue({actual:'3Lz',edge:'',rotation:'q'}),5.9);assert.equal(calledValue({actual:'3Lz',edge:'',rotation:'<'}),4.72);assert.equal(calledValue({actual:'3Lz',edge:'',rotation:'<<'}),2.1);assert.equal(value('ChSp1'),3.5);assert.equal(value('ChSq1'),3.5);assert.equal(fallDeduction(5,false),9);assert.equal(fallDeduction(5,true),5);
- const r=simulate(createSkater(),template(),'SP',{seed:'pcs'});assert.equal(r.pcs,round(Object.values(r.components).reduce((a,b)=>a+b,0)*1.33));assert.equal(r.total,round(r.tes+r.pcs-r.deductions));
+ const r=simulate(createSkater(),template(),'SP',{seed:'pcs'});assert.equal(r.pcs,round(Object.values(r.components).reduce((a,b)=>a+round(b*1.33),0)));assert.equal(r.total,round(r.tes+r.pcs-r.deductions));
 });
 test('seeded whole programs are identical; illegal competition blocked, practice marked',()=>{
  const s=createSkater();assert.deepEqual(simulate(s,template(),'SP',{seed:'same'}),simulate(s,template(),'SP',{seed:'same'}));

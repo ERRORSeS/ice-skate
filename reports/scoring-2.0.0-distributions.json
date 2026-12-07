@@ -1,0 +1,681 @@
+{
+  "engine": "2.0.0",
+  "sampleSizePerProfile": 1000,
+  "profiles": [
+    {
+      "ability": 25,
+      "division": "Basic Novice Women",
+      "total": {
+        "mean": 21.85,
+        "sd": 2.89,
+        "min": 13.75,
+        "max": 29.86
+      },
+      "pcs": {
+        "mean": 11.6,
+        "sd": 0.71,
+        "min": 9.48,
+        "max": 13.6
+      },
+      "cleanJumpRate": 0.22,
+      "fallsPerProgram": 1.23,
+      "spinStepCalls": {
+        "CCoSp1": 279,
+        "StSqB*": 262,
+        "StSq1": 137,
+        "CCoSpB": 319,
+        "StSq1*": 99,
+        "StSq2": 64,
+        "CCoSpBV*": 16,
+        "StSqB": 401,
+        "CCoSp1*": 96,
+        "CCoSpB*": 148,
+        "StSq2*": 37,
+        "CCoSp2": 65,
+        "CCoSpBV": 45,
+        "CCoSp2*": 29,
+        "CCoSp1V": 2,
+        "CCoSp1V*": 1
+      }
+    },
+    {
+      "ability": 25,
+      "division": "Advanced Novice Women",
+      "total": {
+        "mean": 26.7,
+        "sd": 3.25,
+        "min": 17.24,
+        "max": 36.62
+      },
+      "pcs": {
+        "mean": 14.76,
+        "sd": 0.87,
+        "min": 12.24,
+        "max": 16.89
+      },
+      "cleanJumpRate": 0.21,
+      "fallsPerProgram": 1.26,
+      "spinStepCalls": {
+        "CCoSp1": 293,
+        "FCSp2*": 73,
+        "CCoSp2": 124,
+        "FCSp1*": 203,
+        "FCSpB*": 174,
+        "CCoSpB": 225,
+        "FCSpB": 220,
+        "FCSp1": 216,
+        "CCoSp1*": 114,
+        "FCSp2": 103,
+        "CCoSpBV": 36,
+        "CCoSpB*": 103,
+        "CCoSpBV*": 7,
+        "CCoSp3": 15,
+        "CCoSp2*": 53,
+        "CCoSp1V*": 5,
+        "CCoSp1V": 18,
+        "CCoSp3*": 7,
+        "FCSp3": 6,
+        "FCSp3*": 5
+      }
+    },
+    {
+      "ability": 25,
+      "division": "Junior Women",
+      "total": {
+        "mean": 41.31,
+        "sd": 5.19,
+        "min": 24.84,
+        "max": 57.35
+      },
+      "pcs": {
+        "mean": 18.15,
+        "sd": 1.09,
+        "min": 15.35,
+        "max": 21.53
+      },
+      "cleanJumpRate": 0.21,
+      "fallsPerProgram": 1.59,
+      "spinStepCalls": {
+        "FCSp2*": 91,
+        "CCoSp2": 132,
+        "FCSpB": 185,
+        "CCoSp1": 208,
+        "FCSp2": 168,
+        "CCoSpB*": 139,
+        "FCSp3": 61,
+        "CCoSp2V": 3,
+        "FCSp1": 287,
+        "CCoSp2*": 90,
+        "CCoSpB": 146,
+        "CCoSp1V": 20,
+        "CCoSp1*": 166,
+        "FCSp1*": 108,
+        "CCoSpBV*": 8,
+        "CCoSp3": 30,
+        "FCSpB*": 68,
+        "CCoSp3*": 18,
+        "FCSp3*": 26,
+        "CCoSp1V*": 9,
+        "CCoSpBV": 19,
+        "CCoSp4": 5,
+        "FCSp4*": 4,
+        "FCSp4": 2,
+        "CCoSp2V*": 4,
+        "CCoSp4*": 3
+      }
+    },
+    {
+      "ability": 25,
+      "division": "Senior Women",
+      "total": {
+        "mean": 41.72,
+        "sd": 5.55,
+        "min": 23.1,
+        "max": 57.03
+      },
+      "pcs": {
+        "mean": 18.08,
+        "sd": 1.1,
+        "min": 15.09,
+        "max": 21.74
+      },
+      "cleanJumpRate": 0.21,
+      "fallsPerProgram": 1.63,
+      "spinStepCalls": {
+        "FCSp2*": 90,
+        "CCoSp2": 139,
+        "StSqB": 391,
+        "FCSpB": 186,
+        "CCoSp1": 208,
+        "StSqB*": 303,
+        "FCSp2": 168,
+        "CCoSpB*": 130,
+        "FCSp3": 63,
+        "CCoSp2V": 3,
+        "StSq1*": 53,
+        "FCSp1": 288,
+        "CCoSp2*": 90,
+        "StSq2": 76,
+        "CCoSpB": 150,
+        "CCoSp1V": 20,
+        "StSq1": 64,
+        "CCoSp1*": 159,
+        "StSq2*": 60,
+        "FCSp1*": 108,
+        "CCoSpBV*": 8,
+        "CCoSp3": 35,
+        "FCSpB*": 65,
+        "StSq3": 29,
+        "CCoSp3*": 18,
+        "FCSp3*": 26,
+        "CCoSp1V*": 9,
+        "StSq4": 4,
+        "CCoSpBV": 19,
+        "CCoSp4": 5,
+        "StSq3*": 17,
+        "FCSp4": 3,
+        "StSq4*": 3,
+        "FCSp4*": 3,
+        "CCoSp2V*": 4,
+        "CCoSp4*": 3
+      }
+    },
+    {
+      "ability": 55,
+      "division": "Basic Novice Women",
+      "total": {
+        "mean": 43,
+        "sd": 2.95,
+        "min": 33.99,
+        "max": 49.57
+      },
+      "pcs": {
+        "mean": 27.01,
+        "sd": 0.65,
+        "min": 24.81,
+        "max": 28.7
+      },
+      "cleanJumpRate": 0.54,
+      "fallsPerProgram": 0.73,
+      "spinStepCalls": {
+        "CCoSp1": 457,
+        "StSqB": 321,
+        "StSq2": 197,
+        "CCoSpB": 196,
+        "StSq2*": 85,
+        "CCoSp2": 290,
+        "StSq1": 201,
+        "StSqB*": 114,
+        "StSq1*": 82,
+        "CCoSp1V": 17,
+        "CCoSpBV": 35,
+        "CCoSp1*": 3,
+        "CCoSpB*": 1,
+        "CCoSp2*": 1
+      }
+    },
+    {
+      "ability": 55,
+      "division": "Advanced Novice Women",
+      "total": {
+        "mean": 54.47,
+        "sd": 3.29,
+        "min": 44.29,
+        "max": 61.69
+      },
+      "pcs": {
+        "mean": 34.48,
+        "sd": 0.84,
+        "min": 31.44,
+        "max": 36.66
+      },
+      "cleanJumpRate": 0.54,
+      "fallsPerProgram": 0.71,
+      "spinStepCalls": {
+        "CCoSp2": 406,
+        "FCSp2": 386,
+        "CCoSpB": 95,
+        "FCSp1": 349,
+        "FCSp3": 140,
+        "CCoSp1": 287,
+        "FCSpB": 116,
+        "CCoSp3": 157,
+        "CCoSp1*": 1,
+        "CCoSp2V": 11,
+        "CCoSp1V": 23,
+        "CCoSpBV": 19,
+        "FCSp2*": 4,
+        "FCSp1*": 4,
+        "FCSp3*": 1,
+        "CCoSp2*": 1
+      }
+    },
+    {
+      "ability": 55,
+      "division": "Junior Women",
+      "total": {
+        "mean": 77.88,
+        "sd": 5.98,
+        "min": 60.59,
+        "max": 93.64
+      },
+      "pcs": {
+        "mean": 42.67,
+        "sd": 1.16,
+        "min": 39.48,
+        "max": 45.77
+      },
+      "cleanJumpRate": 0.43,
+      "fallsPerProgram": 1.18,
+      "spinStepCalls": {
+        "FCSp4": 84,
+        "CCoSp2": 328,
+        "FCSp1": 209,
+        "CCoSp1": 205,
+        "FCSpB": 52,
+        "FCSp3": 309,
+        "CCoSp3": 264,
+        "FCSp2": 332,
+        "CCoSp4": 82,
+        "CCoSpBV": 8,
+        "CCoSp2V": 15,
+        "FCSpB*": 2,
+        "FCSp1*": 5,
+        "CCoSpB": 70,
+        "CCoSp1V": 18,
+        "CCoSp3V": 10,
+        "FCSp3*": 5,
+        "FCSp2*": 2
+      }
+    },
+    {
+      "ability": 55,
+      "division": "Senior Women",
+      "total": {
+        "mean": 79.63,
+        "sd": 6.21,
+        "min": 59.45,
+        "max": 96.71
+      },
+      "pcs": {
+        "mean": 42.68,
+        "sd": 1.18,
+        "min": 39.19,
+        "max": 45.59
+      },
+      "cleanJumpRate": 0.43,
+      "fallsPerProgram": 1.19,
+      "spinStepCalls": {
+        "FCSp4": 84,
+        "CCoSp2": 325,
+        "StSqB": 321,
+        "FCSp1": 208,
+        "CCoSp1": 206,
+        "StSq2": 147,
+        "FCSpB": 52,
+        "FCSp3": 309,
+        "CCoSp3": 268,
+        "FCSp2": 333,
+        "StSqB*": 98,
+        "StSq1": 40,
+        "StSq4": 72,
+        "StSq3": 157,
+        "CCoSp4": 85,
+        "StSq3*": 69,
+        "CCoSpBV": 7,
+        "CCoSp2V": 15,
+        "StSq1*": 15,
+        "FCSpB*": 2,
+        "FCSp1*": 5,
+        "CCoSpB": 66,
+        "CCoSp1V": 18,
+        "StSq4*": 23,
+        "StSq2*": 58,
+        "CCoSp3V": 10,
+        "FCSp3*": 5,
+        "FCSp2*": 2
+      }
+    },
+    {
+      "ability": 78,
+      "division": "Basic Novice Women",
+      "total": {
+        "mean": 61.78,
+        "sd": 2.36,
+        "min": 50.52,
+        "max": 66.06
+      },
+      "pcs": {
+        "mean": 38.95,
+        "sd": 0.55,
+        "min": 37.1,
+        "max": 40.45
+      },
+      "cleanJumpRate": 0.89,
+      "fallsPerProgram": 0.2,
+      "spinStepCalls": {
+        "CCoSp1": 349,
+        "StSq2": 492,
+        "CCoSp2": 524,
+        "StSq1": 153,
+        "StSq2*": 80,
+        "CCoSpB": 87,
+        "StSqB": 199,
+        "CCoSpBV": 12,
+        "CCoSp1V": 26,
+        "StSqB*": 36,
+        "StSq1*": 40,
+        "CCoSp2*": 1,
+        "CCoSp1*": 1
+      }
+    },
+    {
+      "ability": 78,
+      "division": "Advanced Novice Women",
+      "total": {
+        "mean": 77.75,
+        "sd": 2.45,
+        "min": 67.58,
+        "max": 82.54
+      },
+      "pcs": {
+        "mean": 49.67,
+        "sd": 0.65,
+        "min": 47.46,
+        "max": 51.45
+      },
+      "cleanJumpRate": 0.88,
+      "fallsPerProgram": 0.19,
+      "spinStepCalls": {
+        "CCoSp2": 408,
+        "FCSp2": 418,
+        "CCoSp3": 388,
+        "CCoSp1": 139,
+        "FCSp3": 383,
+        "CCoSp2V": 22,
+        "FCSp1": 161,
+        "CCoSp1V": 16,
+        "FCSp1*": 4,
+        "FCSp3*": 4,
+        "CCoSpB": 21,
+        "FCSp2*": 7,
+        "FCSpB": 23,
+        "CCoSpBV": 4,
+        "CCoSp2*": 2
+      }
+    },
+    {
+      "ability": 78,
+      "division": "Junior Women",
+      "total": {
+        "mean": 115.59,
+        "sd": 5.27,
+        "min": 97.22,
+        "max": 126.68
+      },
+      "pcs": {
+        "mean": 62.07,
+        "sd": 0.97,
+        "min": 58.53,
+        "max": 64.85
+      },
+      "cleanJumpRate": 0.83,
+      "fallsPerProgram": 0.37,
+      "spinStepCalls": {
+        "FCSp4": 261,
+        "CCoSp2": 214,
+        "FCSp1": 53,
+        "CCoSp4": 282,
+        "FCSp3": 440,
+        "CCoSp3": 399,
+        "CCoSp2V": 16,
+        "FCSp2": 234,
+        "CCoSp1": 62,
+        "CCoSpB": 7,
+        "CCoSp3V": 14,
+        "CCoSp1V": 6,
+        "FCSp2*": 2,
+        "FCSpB": 5,
+        "FCSp3*": 4,
+        "FCSp4*": 1
+      }
+    },
+    {
+      "ability": 78,
+      "division": "Senior Women",
+      "total": {
+        "mean": 118.54,
+        "sd": 5.58,
+        "min": 97.95,
+        "max": 129.89
+      },
+      "pcs": {
+        "mean": 62.06,
+        "sd": 0.94,
+        "min": 58.82,
+        "max": 64.66
+      },
+      "cleanJumpRate": 0.83,
+      "fallsPerProgram": 0.39,
+      "spinStepCalls": {
+        "FCSp4": 261,
+        "CCoSp2": 216,
+        "StSq3": 275,
+        "FCSp1": 53,
+        "CCoSp4": 283,
+        "StSq2": 110,
+        "FCSp3": 441,
+        "CCoSp3": 398,
+        "StSq4": 224,
+        "CCoSp2V": 15,
+        "StSq2*": 18,
+        "StSqB": 197,
+        "FCSp2": 233,
+        "StSq4*": 57,
+        "StSqB*": 39,
+        "StSq3*": 67,
+        "CCoSp1": 61,
+        "CCoSpB": 7,
+        "CCoSp3V": 14,
+        "StSq1": 11,
+        "CCoSp1V": 6,
+        "FCSp2*": 2,
+        "FCSpB": 5,
+        "FCSp3*": 4,
+        "StSq1*": 2,
+        "FCSp4*": 1
+      }
+    },
+    {
+      "ability": 97,
+      "division": "Basic Novice Women",
+      "total": {
+        "mean": 74.68,
+        "sd": 2.08,
+        "min": 61.97,
+        "max": 78.08
+      },
+      "pcs": {
+        "mean": 48.39,
+        "sd": 0.68,
+        "min": 43.54,
+        "max": 49.68
+      },
+      "cleanJumpRate": 0.95,
+      "fallsPerProgram": 0.11,
+      "spinStepCalls": {
+        "CCoSp1": 157,
+        "StSq2": 775,
+        "CCoSp2": 806,
+        "StSqB": 82,
+        "StSq2*": 63,
+        "StSq1": 66,
+        "StSqB*": 6,
+        "CCoSp1V": 19,
+        "CCoSpBV": 5,
+        "StSq1*": 8,
+        "CCoSpB": 13
+      }
+    },
+    {
+      "ability": 97,
+      "division": "Advanced Novice Women",
+      "total": {
+        "mean": 93.95,
+        "sd": 2.64,
+        "min": 77.38,
+        "max": 98.28
+      },
+      "pcs": {
+        "mean": 61.68,
+        "sd": 1.03,
+        "min": 55.38,
+        "max": 63.43
+      },
+      "cleanJumpRate": 0.95,
+      "fallsPerProgram": 0.11,
+      "spinStepCalls": {
+        "CCoSp2": 224,
+        "FCSp2": 249,
+        "CCoSp3": 715,
+        "FCSp3": 696,
+        "CCoSp2V": 23,
+        "FCSp1": 41,
+        "CCoSp1": 30,
+        "CCoSp1V": 7,
+        "FCSp3*": 10,
+        "FCSpB": 3,
+        "CCoSp2*": 1,
+        "FCSp2*": 1
+      }
+    },
+    {
+      "ability": 97,
+      "division": "Junior Women",
+      "total": {
+        "mean": 141.3,
+        "sd": 4.44,
+        "min": 113.91,
+        "max": 148.74
+      },
+      "pcs": {
+        "mean": 77.23,
+        "sd": 1.41,
+        "min": 69.51,
+        "max": 79.54
+      },
+      "cleanJumpRate": 0.95,
+      "fallsPerProgram": 0.16,
+      "spinStepCalls": {
+        "FCSp4": 615,
+        "CCoSp2": 47,
+        "FCSp3": 319,
+        "CCoSp4": 637,
+        "CCoSp3": 288,
+        "FCSp2": 56,
+        "CCoSp3V": 16,
+        "CCoSp1": 5,
+        "FCSp1": 4,
+        "CCoSp1V": 1,
+        "FCSp4*": 4,
+        "FCSp2*": 1,
+        "CCoSp2V": 5,
+        "FCSpB": 1,
+        "CCoSpB": 1
+      }
+    },
+    {
+      "ability": 97,
+      "division": "Senior Women",
+      "total": {
+        "mean": 145.9,
+        "sd": 4.79,
+        "min": 112.58,
+        "max": 154
+      },
+      "pcs": {
+        "mean": 77.19,
+        "sd": 1.43,
+        "min": 69.42,
+        "max": 79.61
+      },
+      "cleanJumpRate": 0.95,
+      "fallsPerProgram": 0.17,
+      "spinStepCalls": {
+        "FCSp4": 615,
+        "CCoSp2": 47,
+        "StSq4": 630,
+        "FCSp3": 319,
+        "CCoSp4": 637,
+        "StSq3": 200,
+        "CCoSp3": 288,
+        "FCSp2": 56,
+        "StSqB": 69,
+        "CCoSp3V": 16,
+        "StSq2": 35,
+        "StSq4*": 49,
+        "CCoSp1": 5,
+        "FCSp1": 4,
+        "StSq1": 1,
+        "CCoSp1V": 1,
+        "FCSp4*": 4,
+        "FCSp2*": 1,
+        "StSq3*": 12,
+        "CCoSp2V": 5,
+        "StSq2*": 1,
+        "FCSpB": 1,
+        "StSqB*": 3,
+        "CCoSpB": 1
+      }
+    }
+  ],
+  "competitions": [
+    {
+      "tier": "Club",
+      "winners": {
+        "Alex Morgan": 100
+      },
+      "winningScores": {
+        "mean": 179.86,
+        "sd": 7.34,
+        "min": 157.3,
+        "max": 194.33
+      }
+    },
+    {
+      "tier": "National",
+      "winners": {
+        "Mia Chen": 14,
+        "Anna Tanaka": 20,
+        "Eva Martin": 61,
+        "Eva Garcia": 2,
+        "Alex Morgan": 3
+      },
+      "winningScores": {
+        "mean": 197.25,
+        "sd": 3.74,
+        "min": 186.39,
+        "max": 205.28
+      }
+    },
+    {
+      "tier": "Championship",
+      "winners": {
+        "Lina Park": 11,
+        "Sofia Chen": 34,
+        "Eva Garcia": 15,
+        "Mia Wilson": 5,
+        "Yuna Lee": 5,
+        "Eva Martin": 4,
+        "Sofia Wilson": 11,
+        "Mia Chen": 15
+      },
+      "winningScores": {
+        "mean": 230.8,
+        "sd": 1.86,
+        "min": 226.11,
+        "max": 235.8
+      }
+    }
+  ]
+}

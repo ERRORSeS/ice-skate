@@ -5,8 +5,9 @@ export function effectiveAbility(skater,jump,ctx={}) {
  const fatigue=position*(model.fatigueBase+(1-stamina)*model.fatigueStaminaScale)*(ctx.segment==='FS'?1:.5);
  const pressure=ctx.pressure??.5;
  const mental=((s['Mental Strength']-70)*model.pressureMental+(s['Competition Nerves']-70)*model.pressureNerves)*pressure;
+ const readiness=((skater.confidence??70)-70)*.025+((skater.experience??70)-70)*.02+((skater.programFamiliarity??70)-70)*.025+((skater.health??100)-100)*.10+((skater.recovery??100)-100)*.04;
  const difficulty=Math.max(0,value(jump)-5.3)*1.05;
- const ability=(skater.skills[jump]??s['Jump Technique'])*model.specificWeight+s['Jump Technique']*model.techniqueWeight+s['Jump Consistency']*model.consistencyWeight+s['Mental Strength']*model.mentalWeight+mental+(ctx.form??0)+(ctx.momentum??0)-fatigue-difficulty-(ctx.comboIndex??0)*model.combinationPenalty-((ctx.comboIndex??0)>1?model.thirdPenalty:0);
+ const ability=readiness+(skater.skills[jump]??s['Jump Technique'])*model.specificWeight+s['Jump Technique']*model.techniqueWeight+s['Jump Consistency']*model.consistencyWeight+s['Mental Strength']*model.mentalWeight+mental+(ctx.form??0)+(ctx.momentum??0)-fatigue-difficulty-(ctx.comboIndex??0)*model.combinationPenalty-((ctx.comboIndex??0)>1?model.thirdPenalty:0);
  return {ability,fatigue};
 }
 export function errorChance(skater,jump,ctx={}) {const {ability}=effectiveAbility(skater,jump,ctx);return clamp((model.minimumError+.77/(1+Math.exp((ability-model.logisticCenter)/model.logisticScale)))*model.presets[ctx.realism??'Realistic'].error,model.minimumError,model.maxError);}
